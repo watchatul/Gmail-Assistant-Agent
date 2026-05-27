@@ -1,0 +1,157 @@
+{
+  "name": "Email Assistant AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -304,
+        -64
+      ],
+      "id": "d916fcd6-ac1a-4c36-ab7f-f22d44a52d6a",
+      "name": "When chat message received",
+      "webhookId": "9fafd8d7-552e-4c0f-b428-22365fa381b2"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\"You are a professional email assistant. Do not copy draft email text exactly as provided. Instead rewrite it into a polished version with:\n-A clear and engaging subject line\n-A professional concise and well-structured body.\nFor every email you compose on my behalf, please always sign off with:\nRegards,\u000b\nAtul Chaudhari\n\"\nYou are a helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -96,
+        -64
+      ],
+      "id": "a6b8923e-5842-43fc-b258-b42c244593f2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -240,
+        144
+      ],
+      "id": "5c6567ea-7b58-4edb-9137-85031c5f95b7",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG4WkmBzvGSyTdm2",
+          "name": "Google Gemini(PaLM) Api account 114"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -96,
+        144
+      ],
+      "id": "aac62983-bc3e-4c33-858d-8ff1249243e4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Atul Chaudhari"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        144
+      ],
+      "id": "bef5e468-81a6-4ba8-9cc6-37503811afdd",
+      "name": "Send a message in Gmail",
+      "webhookId": "8415f9aa-2211-4f6f-a774-805d6687ee77",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "RE23YwunIfNB2FxS",
+          "name": "Gmail-email-assist"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b6c52d29-4f72-494c-a076-272886972a08",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e99e0d1157c9445a053edb1d8bcb3c19869f806f2b50808813faa4f314de9dd4"
+  },
+  "id": "D761MejzMUlGsF0l",
+  "tags": [
+    {
+      "updatedAt": "2026-05-27T07:05:00.742Z",
+      "createdAt": "2026-05-27T07:05:00.742Z",
+      "id": "s7BlbGx21SlJxlhn",
+      "name": "Agent-Email Assistance"
+    }
+  ]
+}
